@@ -1,0 +1,48 @@
+---
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { url } from '../../data/site';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('blog');
+  return posts.map((post) => ({
+    params: { slug: post.id },
+    props: { post },
+  }));
+}
+
+const { post } = Astro.props;
+const { title, summary, pubDate, tags } = post.data;
+const dateText = pubDate.toLocaleDateString('zh-CN', {
+  year: 'numeric',
+  month: 'long',
+  day: 'numeric',
+});
+const { Content } = await render(post);
+---
+
+<BaseLayout title={title} description={summary}>
+  <article class="mx-auto max-w-3xl px-4 py-12 sm:px-6">
+    <nav class="text-sm text-slate-400">
+      <a href={url('/blog')} class="hover:text-sky-600">博客</a>
+    </nav>
+
+    <header class="mt-6">
+      <h1 class="text-3xl font-bold leading-snug text-slate-900">{title}</h1>
+      <div class="mt-4 flex flex-wrap items-center gap-3 text-sm text-slate-400">
+        <time datetime={pubDate.toISOString()}>{dateText}</time>
+        {tags.map((tag) => <span class="rounded-full bg-slate-100 px-3 py-0.5 text-xs text-slate-500">{tag}</span>)}
+      </div>
+    </header>
+
+    <div class="prose prose-slate mt-10 max-w-none">
+      <Content />
+    </div>
+
+    <div class="mt-12 border-t border-slate-200 pt-6">
+      <a href={url('/blog')} class="text-sm font-medium text-sky-600 hover:text-sky-500">
+        ← 返回文章列表
+      </a>
+    </div>
+  </article>
+</BaseLayout>

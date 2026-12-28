@@ -1,0 +1,48 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import SectionTitle from '../../components/SectionTitle.astro';
+import ProjectCard from '../../components/ProjectCard.astro';
+import ContactCTA from '../../components/ContactCTA.astro';
+import { CATEGORY_LIST } from '../../data/site';
+
+const projects = (await getCollection('projects')).sort(
+  (a, b) => a.data.order - b.data.order
+);
+---
+
+<BaseLayout
+  title="案例展示"
+  description="工作室承接的工程开发项目案例:嵌入式硬件、上位机自动化、Web 应用软件。"
+>
+  <section class="bg-slate-900 text-white">
+    <div class="mx-auto max-w-6xl px-4 py-16 sm:px-6">
+      <h1 class="text-3xl font-bold sm:text-4xl">案例展示</h1>
+      <p class="mt-4 max-w-2xl leading-7 text-slate-300">
+        按方向归档的已交付项目。涉及客户隐私的部分做了脱敏处理。
+      </p>
+    </div>
+  </section>
+
+  <section class="mx-auto max-w-6xl px-4 py-16 sm:px-6">
+    {
+      CATEGORY_LIST.map((cat) => {
+        const items = projects.filter((p) => p.data.category === cat.key);
+        if (items.length === 0) return null;
+        return (
+          <div id={cat.key} class="scroll-mt-20">
+            <SectionTitle title={`${cat.icon} ${cat.label}`} subtitle={cat.tagline} />
+            <div class="mt-10 grid gap-6 md:grid-cols-3">
+              {items.map((project) => (
+                <ProjectCard project={project} />
+              ))}
+            </div>
+            <div class="mt-12" />
+          </div>
+        );
+      })
+    }
+  </section>
+
+  <ContactCTA />
+</BaseLayout>

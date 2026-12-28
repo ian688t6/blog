@@ -1,0 +1,74 @@
+---
+import { NAV, SITE, url } from '../data/site';
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const current = Astro.url.pathname;
+const isActive = (href: string) => {
+  const full = href === '/' ? `${base}/` : `${base}${href}`;
+  return href === '/'
+    ? current === `${base}/` || current === `${base}`
+    : current.startsWith(full);
+};
+---
+
+<header class="sticky top-0 z-40 border-b border-slate-200 bg-white/90 backdrop-blur">
+  <nav class="mx-auto flex max-w-6xl items-center justify-between px-4 py-3 sm:px-6">
+    <a href={url('/')} class="flex items-center gap-2 font-bold text-slate-900">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" class="h-6 w-6" aria-hidden="true">
+        <rect width="32" height="32" rx="6" fill="#0f172a"></rect>
+        <path d="M12 10l-6 6 6 6M20 10l6 6-6 6" stroke="#38bdf8" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"></path>
+      </svg>
+      {SITE.name}
+    </a>
+
+    <!-- 桌面端导航 -->
+    <ul class="hidden items-center gap-6 text-sm md:flex">
+      {
+        NAV.map((item) => (
+          <li>
+            <a
+              href={url(item.href)}
+              class:list={[
+                'transition-colors',
+                isActive(item.href) ? 'font-medium text-sky-600' : 'text-slate-600 hover:text-sky-600',
+              ]}
+            >
+              {item.label}
+            </a>
+          </li>
+        ))
+      }
+      <li>
+        <a href={url('/contact')} class="rounded-lg bg-sky-600 px-4 py-2 font-medium text-white transition-colors hover:bg-sky-500">
+          联系我们
+        </a>
+      </li>
+    </ul>
+
+    <!-- 移动端菜单(纯 CSS details 实现,无 JS) -->
+    <details class="relative md:hidden">
+      <summary class="flex cursor-pointer list-none items-center rounded-lg p-2 text-slate-700 hover:bg-slate-100 [&::-webkit-details-marker]:hidden">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="h-6 w-6" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5"></path>
+        </svg>
+      </summary>
+      <ul class="absolute right-0 z-50 mt-2 w-44 rounded-xl border border-slate-200 bg-white p-2 shadow-lg">
+        {
+          [...NAV, { href: '/contact', label: '联系我们' }].map((item) => (
+            <li>
+              <a
+                href={url(item.href)}
+                class:list={[
+                  'block rounded-lg px-3 py-2 text-sm',
+                  isActive(item.href) ? 'bg-sky-50 font-medium text-sky-600' : 'text-slate-700 hover:bg-slate-50',
+                ]}
+              >
+                {item.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </details>
+  </nav>
+</header>

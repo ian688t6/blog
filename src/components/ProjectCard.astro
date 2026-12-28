@@ -1,0 +1,41 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { CATEGORIES, url } from '../data/site';
+
+interface Props {
+  project: CollectionEntry<'projects'>;
+}
+
+const { project } = Astro.props;
+const { title, summary, category, tags, highlight } = project.data;
+const cat = CATEGORIES[category];
+---
+
+<a
+  href={url(`/projects/${project.id}/`)}
+  class="group flex flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white transition-all hover:-translate-y-1 hover:shadow-lg"
+>
+  <!-- 分类色块(替换真实项目图片时,换成 <img> 即可) -->
+  <div class:list={['relative flex h-36 items-center justify-center bg-gradient-to-br text-5xl', cat.gradient]}>
+    <span aria-hidden="true">{cat.icon}</span>
+    <span class="absolute bottom-3 right-3 rounded-full bg-white/20 px-3 py-1 text-xs font-medium text-white backdrop-blur">
+      {cat.label}
+    </span>
+  </div>
+  <div class="flex flex-1 flex-col p-5">
+    <h3 class="font-bold text-slate-900 group-hover:text-sky-600">{title}</h3>
+    <p class="mt-2 flex-1 text-sm leading-6 text-slate-500">{summary}</p>
+    {
+      highlight && (
+        <p class="mt-3 rounded-lg bg-sky-50 px-3 py-2 text-xs text-sky-700">
+          ✓ {highlight}
+        </p>
+      )
+    }
+    <div class="mt-4 flex flex-wrap gap-2">
+      {tags.map((tag) => (
+        <span class="rounded-full bg-slate-100 px-2.5 py-0.5 text-xs text-slate-500">{tag}</span>
+      ))}
+    </div>
+  </div>
+</a>

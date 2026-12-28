@@ -1,0 +1,26 @@
+---
+import { SITE, url } from '../data/site';
+---
+
+<section class="bg-slate-900">
+  <div class="mx-auto max-w-6xl px-4 py-16 text-center sm:px-6">
+    <h2 class="text-2xl font-bold text-white sm:text-3xl">有项目想聊聊?</h2>
+    <p class="mx-auto mt-3 max-w-xl text-slate-400">
+      描述你的需求,我们会在 1 个工作日内回复评估意见与报价区间。
+    </p>
+    <div class="mt-8 flex flex-wrap justify-center gap-4">
+      <a
+        href={url('/contact')}
+        class="rounded-lg bg-sky-600 px-6 py-3 font-medium text-white transition-colors hover:bg-sky-500"
+      >
+        联系我们
+      </a>
+      <a
+        href={`mailto:${SITE.email}`}
+        class="rounded-lg border border-slate-600 px-6 py-3 font-medium text-slate-200 transition-colors hover:border-sky-500 hover:text-sky-400"
+      >
+        直接发邮件
+      </a>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,102 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SectionTitle from '../components/SectionTitle.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import PostCard from '../components/PostCard.astro';
+import ContactCTA from '../components/ContactCTA.astro';
+import { CATEGORY_LIST, SITE, url } from '../data/site';
+
+const projects = (await getCollection('projects'))
+  .sort((a, b) => a.data.order - b.data.order)
+  .slice(0, 3);
+const posts = (await getCollection('blog'))
+  .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf())
+  .slice(0, 3);
+---
+
+<BaseLayout>
+  <!-- Hero -->
+  <section class="bg-slate-900 text-white">
+    <div class="mx-auto max-w-6xl px-4 py-24 text-center sm:px-6">
+      <p class="font-medium tracking-widest text-sky-400">承接工程开发项目</p>
+      <h1 class="mt-4 text-4xl font-bold sm:text-5xl">{SITE.slogan}</h1>
+      <p class="mx-auto mt-6 max-w-2xl leading-7 text-slate-300">{SITE.description}</p>
+      <div class="mt-10 flex flex-wrap justify-center gap-4">
+        <a
+          href={url('/contact')}
+          class="rounded-lg bg-sky-600 px-6 py-3 font-medium transition-colors hover:bg-sky-500"
+        >
+          发起合作
+        </a>
+        <a
+          href={url('/projects')}
+          class="rounded-lg border border-slate-600 px-6 py-3 font-medium text-slate-200 transition-colors hover:border-sky-500 hover:text-sky-400"
+        >
+          查看案例
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 能力方向 -->
+  <section class="mx-auto max-w-6xl px-4 py-16 sm:px-6">
+    <SectionTitle
+      title="我们做什么"
+      subtitle="三个工程开发方向,覆盖从硬件到软件的完整链路"
+    />
+    <div class="mt-10 grid gap-6 md:grid-cols-3">
+      {
+        CATEGORY_LIST.map((cat) => (
+          <a
+            href={`${url('/services')}#${cat.key}`}
+            class="group rounded-2xl border border-slate-200 bg-white p-6 transition-all hover:-translate-y-1 hover:shadow-lg"
+          >
+            <div
+              class:list={[
+                'flex h-12 w-12 items-center justify-center rounded-xl bg-gradient-to-br text-2xl',
+                cat.gradient,
+              ]}
+            >
+              <span aria-hidden="true">{cat.icon}</span>
+            </div>
+            <h3 class="mt-4 font-bold text-slate-900 group-hover:text-sky-600">{cat.label}</h3>
+            <p class="mt-1 text-sm font-medium text-sky-600">{cat.tagline}</p>
+            <p class="mt-3 text-sm leading-6 text-slate-500">{cat.description}</p>
+            <p class="mt-4 text-sm font-medium text-sky-600">了解详情 →</p>
+          </a>
+        ))
+      }
+    </div>
+  </section>
+
+  <!-- 精选案例 -->
+  <section class="bg-slate-50">
+    <div class="mx-auto max-w-6xl px-4 py-16 sm:px-6">
+      <SectionTitle title="精选案例" subtitle="部分已交付项目的简要介绍" />
+      <div class="mt-10 grid gap-6 md:grid-cols-3">
+        {projects.map((project) => <ProjectCard project={project} />)}
+      </div>
+      <div class="mt-10 text-center">
+        <a href={url('/projects')} class="font-medium text-sky-600 hover:text-sky-500">
+          查看全部案例 →
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 最新文章 -->
+  <section class="mx-auto max-w-6xl px-4 py-16 sm:px-6">
+    <SectionTitle title="最新文章" subtitle="开发笔记与工程实践" />
+    <div class="mt-10 grid gap-6 md:grid-cols-3">
+      {posts.map((post) => <PostCard post={post} />)}
+    </div>
+    <div class="mt-10 text-center">
+      <a href={url('/blog')} class="font-medium text-sky-600 hover:text-sky-500">
+        查看全部文章 →
+      </a>
+    </div>
+  </section>
+
+  <ContactCTA />
+</BaseLayout>
