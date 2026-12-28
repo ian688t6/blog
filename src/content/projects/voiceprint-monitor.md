@@ -38,6 +38,8 @@ order: 1
 
 Python 3.12 + FastAPI 网关,TCP 接入多台设备,CRC-16 帧协议保安全传输;提供波形预览、固件 OTA 推送、录音管理与在线分析等六个 Web 页面(REST + WebSocket);numpy 实现 Welch 谱估计、STFT 语谱图等实时 DSP;ResGens 声纹识别算法(噪声库比对 → 盲源分离 → 特征向量化 → PCA 降维 → 神经网络分类)完成故障类型智能判定。
 
+![网关 SCOPE 页面:多设备实时波形预览,含设备状态、采样控制与逐帧统计](/images/voiceprint/scope.png)
+
 ## 关键指标
 
 | 指标 | 数值 |
