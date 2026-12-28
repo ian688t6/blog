@@ -9,10 +9,10 @@ export const SITE = {
   slogan: '把想法做成可靠的产品',
   description:
     '宇嘉工作室承接嵌入式/硬件、上位机/自动化、Web/应用软件工程开发项目,从需求分析到交付上线,提供一站式开发服务。',
-  // 占位:联系方式
-  email: 'your-email@example.com',
-  wechat: 'your-wechat-id',
-  qq: '',
+  // 联系方式
+  email: 'gagovski@163.com',
+  wechat: 'jyin0813',
+  phone: '13979188666',
   gitee: 'https://gitee.com/moon_sixpence',
   // 占位:建站年份(页脚版权用)
   founded: 2026,
