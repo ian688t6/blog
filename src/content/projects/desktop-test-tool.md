@@ -4,7 +4,7 @@ summary: 为电子厂开发 PC 端自动测试工装:控制测试治具、采集
 category: desktop
 tags: [Python, PyQt, 仪器控制]
 highlight: 单板测试时间从 5 分钟缩短到 40 秒
-order: 2
+order: 8
 ---
 
 ## 项目背景

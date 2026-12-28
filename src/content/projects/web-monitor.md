@@ -4,7 +4,7 @@ summary: 为客户开发设备数据监控平台:采集网关数据入库、可�
 category: web
 tags: [Vue, Node.js, MySQL]
 highlight: 接入 200+ 台设备,告警 5 秒内推送
-order: 3
+order: 9
 ---
 
 ## 项目背景
