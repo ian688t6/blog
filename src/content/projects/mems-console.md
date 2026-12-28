@@ -1,6 +1,6 @@
 ---
 title: MEMS 测试数据管理平台
-summary: 面向 MEMS 芯片产测的数据管理平台:上传测试仪原始数据即可自动生成 Datalog 工作簿,提供参数分布直方图、逐芯片散点图、Cpk 过程能力与良率统计的在线分析,支持中英双语。
+summary: 面向 MEMS 芯片产测的数据管理平台:上传测试仪原始数据即可自动生成 Datalog 工作簿,良率 / Bin 分布、失效分析、参数分布直方图与 Cpk 过程能力统计在线完成,界面支持中 / 英 / 韩三种语言。
 category: web
 tags: [Web 平台, 数据管理, SPC / Cpk, 良率分析]
 highlight: 从原始测试 CSV 到 Cpk / 良率报表全自动生成
@@ -15,21 +15,41 @@ order: 4
 
 ### 数据接入与 Datalog 生成
 
-支持把测试仪的**整个运行目录**(t\<N\>.csv + testplan\*.json)直接上传,也支持 tar / tgz / zip 归档与拖拽上传。平台自动识别测试计划,一键生成标准 **Datalog Excel 工作簿**;数据集列表归档管理,展示每批的芯片数量、测试计划、Datalog 状态与最新良率。
+支持把测试仪的**整个运行目录**(t\<N\>.csv + testplan\*.json)直接上传,也支持 tar / tgz / zip 归档与拖拽上传。平台自动识别目录中的测试计划,选定后一键生成标准 **Datalog Excel 工作簿**——版式与测试机软件导出的一致(Summary 表的良率 / Site / Bin 公式,Datalog 表的 SPEC 两行与逐颗数据),生成结果与测试机导出的实物 Datalog 逐格比对验证,可直接用于交付;每次生成的报告都留在历史中,随时下载。数据集列表归档管理,展示每批的芯片数量、测试计划、Datalog 状态与最新良率。
 
 ![MEMS Console 数据集页面:目录/归档上传、Datalog 生成与批次良率一览](/images/mems/datasets.png)
 
 ### 批次质量分析
 
-- **参数分布直方图**:每个测试项自动绘制分布,叠加 LSL / USL 规格线
+生成 Datalog 的同时,平台按测试计划对整批数据做在线汇总:
+
+- **汇总看板**:良率、样本数、Pass / Fail 数量与占比、Site 数,整批状态一目了然
+- **Bin 分布**:按测试计划的 bin 表统计各 bin 数量与占比,pass / fail 以色条区分,多 Site 时分 Site 列出
+- **失效分析**:Fail 芯片按测试机 bin 和**最后测到的测试块**分组(测试流程在其后停止),并列出该块中超出 SPEC 的项,直接指向失效环节
+
+![MEMS Console 数据集详情:一键生成 Datalog、报告历史,以及良率汇总、Bin 分布与失效分析](/images/mems/summary.png)
+
+### 测试项统计
+
+点选任一测试项,即可查看该参数的分布与趋势:
+
+- **参数分布直方图**:自动分箱绘制,叠加 LSL / USL 规格线,坐标范围始终把规格线包进来,能看出数据离上下限多远
 - **逐芯片散点图**:按芯片编号绘制测量值,Pass / Fail 分色标记,超标点一目了然
-- **统计表**:每测试项的 n、Min / Mean / Max / Std、LSL / USL、超 SPEC 计数与 **Cpk 过程能力指数**,未测数量与.trim 未执行情况单独标注
+- **统计表**:每个测试项的 n、未测数、Min / Mean / Max / Std、LSL / USL、超出 SPEC 计数与 **Cpk 过程能力指数**(低于 1.33 标黄、低于 1 标红);未做修调的芯片单独计数,不混入统计
 
-![MEMS Console 分析页面:Freq_TrimRc 分布直方图、逐芯片散点与 Cpk 统计表](/images/mems/analysis.png)
+![MEMS Console 测试项统计:Freq_TrimRc 的分布直方图、逐芯片散点图与含 Cpk 的统计表](/images/mems/params.png)
 
-### 多用户与双语
+### Datalog 在线查看
 
-账号登录,数据集按上传人归属;界面支持中英文切换。
+整张 Datalog 表直接在网页中查看,可筛选全部 / 仅 Pass / 仅 Fail 芯片,**超出 SPEC 的单元格标 ▲(高于 USL)/ ▼(低于 LSL)**;配合 Device ID 检查结果,不必打开 Excel 就能定位异常芯片。
+
+![MEMS Console Datalog 表:筛选 Fail 芯片后,超出 SPEC 的单元格以 ▲ / ▼ 标出](/images/mems/datalog.png)
+
+一个判定细节:Pass / Fail 以测试机给出的 Bin 为准,测试计划的 SPEC 只用于标注——Pass 芯片也可能有项目超 SPEC,页面将其作为警告显示,不改动测试机的判定。
+
+### 统一账号与多语言
+
+使用平台统一账号登录(与代码托管站点共用同一账号),按角色区分只读 / 可写;数据集团队共享,仅上传者与管理员可删除。界面支持**中文 / 英文 / 韩文**切换。
 
 ## 与测试治具的联动
 
