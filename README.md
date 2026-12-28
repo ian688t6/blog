@@ -15,18 +15,18 @@ npm run preview  # 本地预览构建产物(验证 Gitee Pages 部署效果)
 
 ## 部署架构
 
-- 源码主仓库:[gitee.com/moon_sixpence/blog](https://gitee.com/moon_sixpence/blog)(origin)
-- 部署仓库:[github.com/ian688t6/blog](https://github.com/ian688t6/blog)(github)
-- 线上地址:`https://ian688t6.github.io/blog/`(由 `astro.config.mjs` 的 `site` + `base` 决定)
+- 源码主仓库:[gitee.com/moon_sixpence/blog](https://gitee.com/moon_sixpence/blog)(origin)+ [github.com/ian688t6/blog](https://github.com/ian688t6/blog)(github,同步用)
+- 部署仓库:[github.com/ian688t6/ian688t6.github.io](https://github.com/ian688t6/ian688t6.github.io) 的 `master` 分支(用户主页仓库,根路径部署)
+- 线上地址:`https://ian688t6.github.io/`
 - 部署命令(在 Git Bash 下执行):
 
 ```bash
-npm run deploy   # = astro build + 将 dist 强推到 GitHub 的 gh-pages 分支
+npm run deploy   # = astro build + 同步源码到两个远程 + dist 推送到用户主页仓库
 ```
 
-**首次部署只需一次设置**:GitHub 仓库页 → **Settings** → **Pages** → Build and deployment 的 **Branch** 选 `gh-pages` / `(root)` → **Save**。之后每次 `npm run deploy` 约 1 分钟后线上生效。
+推送后 GitHub Pages 自动重建,约 1 分钟生效。旧 Hexo 博客已镜像备份在 `D:\dev-projects\backup-ian688t6-github-io\repo.git`(2026-12-28,HEAD 8ae0f91)。
 
-> 改名/换域名:同步修改 `astro.config.mjs` 中的 `site` 与 `base`,以及 `scripts/deploy.sh` 里的线上地址提示。
+> 改名/换域名:同步修改 `astro.config.mjs` 中的 `site`,以及 `scripts/deploy.sh` 里的部署地址。
 
 ## 写文章 / 加案例
 
