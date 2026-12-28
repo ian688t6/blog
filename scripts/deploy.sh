@@ -12,6 +12,9 @@ BRANCH="gh-pages"
 
 npm run build
 
+# 同步源码到 GitHub(保持两个远程仓库一致)
+git push -q github master
+
 cd dist
 git init -q
 git checkout -q -b "$BRANCH"
