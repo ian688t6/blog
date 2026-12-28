@@ -1,6 +1,6 @@
 # 六便士工作室 · 博客站
 
-面向客户的工作室宣传博客站:展示工程开发项目承接能力(嵌入式/硬件、上位机/自动化、Web/应用软件),基于 [Astro](https://astro.build) + Tailwind CSS 4 构建,纯静态输出。源码托管于 Gitee,站点部署于[腾讯云 EdgeOne Pages](https://pages.edgeone.ai)。
+面向客户的工作室宣传博客站:展示工程开发项目承接能力(嵌入式/硬件、上位机/自动化、Web/应用软件),基于 [Astro](https://astro.build) + Tailwind CSS 4 构建,纯静态输出。源码主仓库在 Gitee,站点部署于 GitHub Pages。
 
 ## 本地开发
 
@@ -15,20 +15,18 @@ npm run preview  # 本地预览构建产物(验证 Gitee Pages 部署效果)
 
 ## 部署架构
 
-- 远程仓库(源码):`https://gitee.com/moon_sixpence/blog.git`
-- 线上地址:EdgeOne Pages 分配的默认域名(首次部署后见控制台,形如 `https://xxx.edgeone.app`)
-- 说明:Gitee Pages 服务已于 2024 年下线,故站点改托管于腾讯云 EdgeOne Pages(免费,国内访问快,默认域名免备案)
+- 源码主仓库:[gitee.com/moon_sixpence/blog](https://gitee.com/moon_sixpence/blog)(origin)
+- 部署仓库:[github.com/ian688t6/blog](https://github.com/ian688t6/blog)(github)
+- 线上地址:`https://ian688t6.github.io/blog/`(由 `astro.config.mjs` 的 `site` + `base` 决定)
 - 部署命令(在 Git Bash 下执行):
 
 ```bash
-npm run deploy   # = astro build + npx edgeone pages deploy
+npm run deploy   # = astro build + 将 dist 强推到 GitHub 的 gh-pages 分支
 ```
 
-首次运行 `npm run deploy` 会安装 EdgeOne CLI 并引导登录腾讯云账号(浏览器授权),按提示选择项目即可;之后一键部署。
+**首次部署只需一次设置**:GitHub 仓库页 → **Settings** → **Pages** → Build and deployment 的 **Branch** 选 `gh-pages` / `(root)` → **Save**。之后每次 `npm run deploy` 约 1 分钟后线上生效。
 
-不想装 CLI 的话:控制台手动上传 —— 打开 [EdgeOne Pages 控制台](https://console.cloud.tencent.com/edgeone/pages),选择项目 → 把 `dist/` 目录拖拽上传(Pages Drop)。
-
-> 首次部署拿到默认域名后,把它填进 `astro.config.mjs` 的 `site`(影响 canonical 链接与 sitemap);若以后绑定自定义域名,同样只改这里。
+> 改名/换域名:同步修改 `astro.config.mjs` 中的 `site` 与 `base`,以及 `scripts/deploy.sh` 里的线上地址提示。
 
 ## 写文章 / 加案例
 

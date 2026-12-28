@@ -3,11 +3,12 @@ import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 import tailwindcss from '@tailwindcss/vite';
 
-// 部署平台:腾讯云 EdgeOne Pages(根路径部署,无需 base)
-// TODO: 首次部署后把 site 改为 EdgeOne 分配的默认域名(如 https://yujia-blog.edgeone.app),
-//       canonical 链接与 sitemap 会随之生效
+// 部署平台:GitHub Pages
+// 线上地址: https://ian688t6.github.io/blog/ (子路径由 base 决定)
+// 若仓库改名或换用户名,同步修改 site 与 base 两项
 export default defineConfig({
-  site: 'https://moon_sixpence.gitee.io',
+  site: 'https://ian688t6.github.io',
+  base: '/blog',
   trailingSlash: 'ignore',
   integrations: [sitemap()],
   vite: {
