@@ -3,11 +3,11 @@ import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 import tailwindcss from '@tailwindcss/vite';
 
-// Gitee Pages 部署地址: https://moon_sixpence.gitee.io/blog/
-// 仓库若改名或换绑定域名,同步修改 site 与 base 两项即可
+// 部署平台:腾讯云 EdgeOne Pages(根路径部署,无需 base)
+// TODO: 首次部署后把 site 改为 EdgeOne 分配的默认域名(如 https://yujia-blog.edgeone.app),
+//       canonical 链接与 sitemap 会随之生效
 export default defineConfig({
   site: 'https://moon_sixpence.gitee.io',
-  base: '/blog',
   trailingSlash: 'ignore',
   integrations: [sitemap()],
   vite: {

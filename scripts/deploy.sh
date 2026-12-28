@@ -1,21 +1,12 @@
 #!/usr/bin/env bash
-# 将构建产物 dist/ 推送到远程 pages 分支,供 Gitee Pages 部署
-# 用法:npm run deploy  (需在 Git Bash 下运行)
+# 构建并部署到腾讯云 EdgeOne Pages(需在 Git Bash 下运行)
+# 用法:npm run deploy
+#
+# - 首次运行:npx 会安装 EdgeOne CLI,并引导你登录腾讯云账号(浏览器授权),
+#   按提示选择/创建项目即可;之后再次运行即一键部署。
+# - 不想装 CLI:直接把 dist/ 目录拖拽上传到 EdgeOne Pages 控制台(Pages Drop)。
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
-REMOTE_URL="$(git remote get-url origin)"
-BRANCH="pages"
-
-cd dist
-git init -q
-git checkout -q -b "$BRANCH"
-git add -A
-git commit -qm "deploy: $(date '+%Y-%m-%d %H:%M:%S')"
-git remote add origin "$REMOTE_URL"
-git push -f -q origin "$BRANCH"
-cd ..
-rm -rf dist/.git
-
-echo "✓ 构建产物已推送到 ${BRANCH} 分支"
-echo "→ 请到 Gitee 仓库「服务 → Gitee Pages」点击「更新」生效(首次使用请选择 ${BRANCH} 分支、根目录,点「启动服务」)"
+npm run build
+npx -y edgeone pages deploy
