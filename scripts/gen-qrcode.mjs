@@ -8,7 +8,8 @@ import QRCode from 'qrcode';
 const root = fileURLToPath(new URL('..', import.meta.url));
 const { default: config } = await import(new URL('../astro.config.mjs', import.meta.url).href);
 
-const target = `${config.site.replace(/\/$/, '')}/card`;
+// 带尾斜杠:GitHub Pages 会把目录形式页面的 /card 301 到 /card/,二维码直接指向最终地址,扫码少一次往返
+const target = `${config.site.replace(/\/$/, '')}/card/`;
 const out = new URL('../public/qrcode.svg', import.meta.url);
 
 // qrcode 输出的 SVG 没有 width/height(只有 viewBox),补上默认尺寸,便于直接印刷或插入文档

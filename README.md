@@ -65,8 +65,8 @@ order: 4             # 展示排序,越小越靠前
 面向手机端的电子名片落地页(无导航/页脚),微信扫码后打开,可一键拨号、复制微信、保存到通讯录,并跳转官网各板块。
 
 - 名片页:`src/pages/card.astro`,文案与联系方式全部取自 `src/data/site.ts`
-- 二维码:`public/qrcode.svg`,`npm run build` 时由 `scripts/gen-qrcode.mjs` 自动生成(也可单独执行 `npm run qrcode`),地址 = `astro.config.mjs` 的 `site` + `/card`,换域名不用改代码
-- 通讯录文件:`/card.vcf` 由 `src/pages/card.vcf.ts` 构建时生成,供「保存到通讯录」下载
+- 二维码:`public/qrcode.svg`,`npm run build` 时由 `scripts/gen-qrcode.mjs` 自动生成(也可单独执行 `npm run qrcode`),地址 = `astro.config.mjs` 的 `site` + `/card/`,换域名不用改代码
+- 通讯录文件:`/card.vcf` 由 `src/pages/card.vcf.ts` 构建时生成,供「保存到通讯录」下载;`public/.gitattributes` 把 `*.vcf` 声明为二进制,防止部署时 git 把 CRLF 换行转成 LF(vCard 规范要求 CRLF)
 - 联系页 `/contact` 底部展示该二维码,可直接另存用于印刷
 
 ## 站点文案在哪改
