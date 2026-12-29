@@ -1,6 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { SITE } from '../data/site';
+import { SITE, url } from '../data/site';
 
 const channels = [
   {
@@ -81,6 +81,30 @@ const channels = [
         <li>· 期望的交付时间和预算区间</li>
         <li>· 参考的同类产品(如有)</li>
       </ul>
+    </div>
+
+    <!-- 电子名片二维码(public/qrcode.svg 由 scripts/gen-qrcode.mjs 构建时生成) -->
+    <div
+      class="mt-12 flex flex-col items-center gap-8 rounded-2xl bg-slate-900 p-8 text-white sm:flex-row sm:justify-center"
+    >
+      <img
+        src={url('/qrcode.svg')}
+        alt="电子名片二维码,微信扫码打开"
+        width="512"
+        height="512"
+        class="h-44 w-44 shrink-0 rounded-xl"
+      />
+      <div class="text-center sm:text-left">
+        <h2 class="font-bold text-white">微信扫码打开电子名片</h2>
+        <p class="mt-2 text-sm leading-6 text-slate-300">
+          手机端一键拨号、复制微信、保存到通讯录,并可进入官网浏览案例与博客。
+        </p>
+        <p class="mt-2 text-xs text-slate-400">
+          名片地址:<a href={url('/card')} class="font-mono text-sky-400 hover:text-sky-300"
+            >{Astro.site?.host}/card</a
+          >
+        </p>
+      </div>
     </div>
   </section>
 </BaseLayout>

@@ -60,6 +60,15 @@ order: 4             # 展示排序,越小越靠前
 
 保存后 `npm run dev` 即可预览;`npm run build` 会做 schema 校验,字段写错会直接报错提示。
 
+## 电子名片(`/card`)
+
+面向手机端的电子名片落地页(无导航/页脚),微信扫码后打开,可一键拨号、复制微信、保存到通讯录,并跳转官网各板块。
+
+- 名片页:`src/pages/card.astro`,文案与联系方式全部取自 `src/data/site.ts`
+- 二维码:`public/qrcode.svg`,`npm run build` 时由 `scripts/gen-qrcode.mjs` 自动生成(也可单独执行 `npm run qrcode`),地址 = `astro.config.mjs` 的 `site` + `/card`,换域名不用改代码
+- 通讯录文件:`/card.vcf` 由 `src/pages/card.vcf.ts` 构建时生成,供「保存到通讯录」下载
+- 联系页 `/contact` 底部展示该二维码,可直接另存用于印刷
+
 ## 站点文案在哪改
 
 - 工作室名称/口号/联系方式:**`src/data/site.ts`**(标注「占位」的字段记得替换)
@@ -79,9 +88,12 @@ order: 4             # 展示排序,越小越靠前
 │   │   └── projects/       # 项目案例(Markdown)
 │   ├── components/         # Header/Footer/卡片等组件
 │   ├── layouts/            # BaseLayout(全站 HTML 骨架 + SEO)
-│   ├── pages/              # 路由页面
+│   ├── pages/              # 路由页面(card.astro 电子名片、card.vcf.ts 通讯录文件)
 │   └── styles/global.css   # Tailwind 入口与全局样式
-└── public/                 # 静态资源(favicon 等)
+├── scripts/
+│   ├── deploy.sh           # 构建并部署到 GitHub Pages
+│   └── gen-qrcode.mjs      # 构建时生成 public/qrcode.svg(电子名片二维码)
+└── public/                 # 静态资源(favicon、qrcode.svg 等)
 ```
 
 ## 当前状态

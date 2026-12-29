@@ -5,7 +5,8 @@
   "private": true,
   "scripts": {
     "dev": "astro dev",
-    "build": "astro build",
+    "build": "node scripts/gen-qrcode.mjs && astro build",
+    "qrcode": "node scripts/gen-qrcode.mjs",
     "preview": "astro preview",
     "deploy": "npm run build && bash scripts/deploy.sh"
   },
@@ -15,5 +16,8 @@
     "@tailwindcss/vite": "^4.1.0",
     "astro": "^5.12.0",
     "tailwindcss": "^4.1.0"
+  },
+  "devDependencies": {
+    "qrcode": "^1.5.4"
   }
 }

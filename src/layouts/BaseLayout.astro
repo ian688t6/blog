@@ -8,9 +8,11 @@ interface Props {
   /** 页面标题(省略时用站点默认) */
   title?: string;
   description?: string;
+  /** 精简模式:不渲染导航和页脚(电子名片等移动端落地页用) */
+  bare?: boolean;
 }
 
-const { title, description = SITE.description } = Astro.props;
+const { title, description = SITE.description, bare = false } = Astro.props;
 const siteTitle = title ? `${title} · ${SITE.name}` : `${SITE.name} · ${SITE.slogan}`;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 ---
@@ -30,10 +32,10 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     <meta name="generator" content={Astro.generator} />
   </head>
   <body class="min-h-screen bg-white font-sans text-slate-800 antialiased">
-    <Header />
+    {!bare && <Header />}
     <main>
       <slot />
     </main>
-    <Footer />
+    {!bare && <Footer />}
   </body>
 </html>
